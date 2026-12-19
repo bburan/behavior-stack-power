@@ -36,3 +36,9 @@ high-frequency noise coupled through the 1 nF isolation capacitance of U2, and h
 
 U1 is expected to carry about 1 A (light 0.73 A, solenoid 0.23 A). Check its temperature on the first board before
 running it near 2 A.
+
+## Ideas for a future revision
+
+- **Remove the strobe circuit** (U3, U4, D4, J2 and the parts around them). It is here only because strobe box REV F
+  makes the strobe only when its own 5 V adapter is plugged in. If a later strobe box gets a jumper or switch to
+  make it the master, this box no longer needs it. Do not mix: two masters would fight over STB_BUS.
