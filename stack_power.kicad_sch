@@ -4908,7 +4908,7 @@
 		)
 		(uuid "2cb5a672-62a9-54f3-9089-a983b0d691ff")
 	)
-	(text "Vout = 0.6 V x (1 + R2/R3) = 12.1 V. With a 12 V supply U1 runs at 98 % duty: about 11.5 V out at 1 A.\nFixed 500 kHz (FPWM version), so noise stays far above the recording band."
+	(text "Vout = 0.6 V x (1 + R2/R3) = 12.1 V. With a 12 V supply U1 runs at 98 % duty: about 11.5 V out at 1 A.\n500 kHz (FPWM version); slows to about 133 kHz on a 12 V supply. Both are above the UCX II recording band."
 		(exclude_from_sim no)
 		(at 143.51 20.32 0)
 		(effects

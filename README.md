@@ -31,8 +31,16 @@ Rules for use
 `python sim/run_all.py` (needs numpy and KiCad). The circuit is read from the schematic. It covers plugging in a live
 supply, 12 V ripple and dropout, the 5 V rail under pulsed strobe load, the strobe source, and a reversed supply.
 
-Not covered: load-step response and stability of U1 (values follow the datasheet table, with 10 uH instead of 12 uH),
-high-frequency noise coupled through the 1 nF isolation capacitance of U2, and heat.
+`python sim/loadstep.py`: the 12 V rail when loads switch. TI has no SPICE model of U1, so this uses an averaged model fitted
+to the measured load step in the datasheet, then varied (loop gain x0.5 to x3, capacitor tolerance). Worst dip for a 1 A step
+is 0.29 V, with no ringing.
+
+`python sim/full_stack.py` (about 3 minutes): this box plus three real strobe boxes, read from both schematics. A covered
+sensor reads 3.1 mV when the other three sensors of its box are lit (0.15 mV when they are dark), against about 1380 mV lit. With
+a 5 V adapter instead of this box the figures are 3.3-3.7 mV and up to 0.8 mV, so the power box adds no error.
+
+Not covered: noise through the isolation barrier (1 nF in U2), fast switching effects in U1 that an averaged model
+cannot show, and heat.
 
 U1 is expected to carry about 1 A (light 0.73 A, solenoid 0.23 A). Check its temperature on the first board before
 running it near 2 A.
