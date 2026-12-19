@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "stack_power")(type "KiCad")(uri "${KIPRJMOD}/stack_power.pretty")(options "")(descr ""))
+)

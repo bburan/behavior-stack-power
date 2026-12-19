@@ -1,0 +1,46 @@
+* Behavioural / datasheet-fit models for the stack power box
+.model D1N4148 D(IS=2.52n RS=0.568 N=1.752 CJO=2p M=0.4 TT=4n BV=75)
+.model SWSCH SW(VT=2.35 VH=0.65 RON=1 ROFF=1G)
+.model LED D(IS=1e-18 N=2.8 RS=8)
+* SMBJ30A: breaks down at 33.3-36.8 V, 48.4 V at 12.4 A
+.model SMBJ30A D(IS=1e-9 N=1.1 RS=0.02 BV=35 IBV=1m NBV=1 CJO=800p)
+* Resettable fuse, cold: 3 A hold, 33 V. Does not trip in this model
+.subckt PTC a b
+R1 a b 0.03
+.ends
+
+* SN74LVC1G17 Schmitt buffer at 5 V: VT+ 3.0 V, VT- 1.7 V, Ci 4 pF, ~25 ohm out
+.subckt LVC1G17 a y vcc com
+Ci a com 4p
+Rst st com 1k
+S1 st vcc a com SWSCH
+Bo y2 com V=v(st,com)
+Ro y2 y 25
+Co y com 2p
+.ends
+
+* LMR51430XF power stage: 500 kHz, 0.12 / 0.07 ohm switches, fixed duty cycle. The test bench adjusts the duty
+* until FB = 0.6 V (98 % at most), so ripple and dropout are meaningful but there is no load-step response.
+.subckt LMR51430 com sw vin fb en cb duty=0.45
+Von on 0 PULSE(0 1 0 5n 5n {duty*2u-5n} 2u)
+S1 vin sw on 0 SWH
+S2 sw com 0 on SWL
+Rcb cb sw 100k
+Rfb fb com 100Meg
+Ren en com 10Meg
+.ends
+.model SWH SW(VT=0.5 VH=0.1 RON=0.12 ROFF=1Meg)
+.model SWL SW(VT=-0.5 VH=0.1 RON=0.07 ROFF=1Meg)
+
+* URB2405YMD-10WR3: 5 V, 2 A, 83 % efficient, 250 kHz, 1 ms start. 50 mVp-p ripple is the datasheet maximum
+* typical figure with its test capacitors; here it is applied as a triangle behind 20 mohm. 1 nF across the barrier.
+.subckt URB2405 nin pin po no
+Vs s 0 PWL(0 0 0.5m 0 1.5m 1)
+Vr r 0 PULSE(-0.025 0.025 0 2u 2u 1n 4u)
+Bo i no V={v(s)*5+v(r)*v(s)}
+Vm i j 0
+Ro j po 0.02
+Bi pin nin I={v(pin,nin)>8 ? max(0,5*i(Vm)*v(s)/0.83)/max(8,v(pin,nin)) : 0}
+Ci pin nin 2.2u
+Ciso nin no 1n
+.ends
