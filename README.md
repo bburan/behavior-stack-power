@@ -17,7 +17,9 @@ Takes one 12, 24 or 28 V DC supply and feeds a stack of strobe and relay boxes t
 | 24 V | 12.1 V | gets only 24 V |
 | 12 V | about 11.5 V at 1 A | gets only 12 V |
 
-Board: 72 x 62 mm, 4 layers, same outline, header and mounting holes as the strobe box. Signal ground and load ground are
+Board: 72 x 62 mm, 4 layers, same outline and header as the strobe box. Four M3 holes at
+(13.3, 55.5), (67.5, 58.5), (61.6, 19.0) and (13.3, 13.3) mm from the back-left corner, shared with the relay box.
+The two right-hand holes also match the first strobe boards (REV F); the left ones do not. Signal ground and load ground are
 separate copper areas on every layer, at least 0.5 mm apart (3 mm over most of the board). Not ordered or tested yet.
 
 Rules for use
