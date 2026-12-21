@@ -15709,7 +15709,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "BOOMELE"
+		(property "Manufacturer" "ZHOURI"
 			(at 332.74 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -15720,7 +15720,7 @@
 				)
 			)
 		)
-		(property "MPN" "2.54-2*20PFemale longPC104"
+		(property "MPN" "2.54-2*20"
 			(at 332.74 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -15731,7 +15731,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C35165"
+		(property "LCSC" "C2977589"
 			(at 332.74 55.88 0)
 			(hide yes)
 			(show_name no)

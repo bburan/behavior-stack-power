@@ -8713,7 +8713,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "BOOMELE"
+		(property "Manufacturer" "ZHOURI"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8725,7 +8725,7 @@
 				)
 			)
 		)
-		(property "MPN" "2.54-2*20PFemale longPC104"
+		(property "MPN" "2.54-2*20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8737,7 +8737,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C35165"
+		(property "LCSC" "C2977589"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
